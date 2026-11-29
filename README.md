@@ -102,6 +102,21 @@ MicroVault is a platform designed to:
 
 ---
 
+## **Run it locally**
+
+API keys are read from environment variables. Copy the example files and fill in your own keys:
+
+```
+cp frontend/.env.example frontend/.env.local   # Etherscan and CoinGecko keys
+cp backend/.env.example backend/.env           # Alchemy key, Sepolia RPC URL, deployer private key
+npm install
+cd frontend && npm install && npm run dev
+```
+
+Never commit `.env` files.
+
+---
+
 ## **Our Smart Contract**
 
 ### Core Functions

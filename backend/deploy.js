@@ -4,7 +4,7 @@ const { Network, Alchemy } = require("alchemy-sdk");
 
 // Alchemy API key and settings
 const settings = {
-  apiKey: "6lOvj3XHC8OLSYy_utBcIqbE5deOv3_R", // Replace with your Alchemy API Key.
+  apiKey: process.env.ALCHEMY_API_KEY,
   network: Network.ETH_SEPOLIA, // Replace with your network.
 };
 

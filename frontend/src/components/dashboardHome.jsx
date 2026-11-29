@@ -16,7 +16,7 @@ const DashboardHome = ({ setActiveComponent }) => {
   const [trendingCoins, setTrendingCoins] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [isSearchActive, setIsSearchActive] = useState(false);
-  const apiKey = 'CG-kHJ4b6EMW7NsVN869evqSDYM'; // Your API key
+  const apiKey = import.meta.env.VITE_COINGECKO_API_KEY;
 
   const { transactions } = useTransaction();
   const { userAddress } = useUser();
