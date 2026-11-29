@@ -9,7 +9,7 @@ import { useTransaction } from "./transactions";
 import { useNavigate, Link } from "react-router-dom";
 import { useUser } from "./users"; // v6.x.x version
 
-const apikey = "SIBXADTFTICF4I8UFA78NVSFIIAIJAM5V6";
+const apikey = import.meta.env.VITE_ETHERSCAN_API_KEY;
 
 const MetaMaskLogin = () => {
     const { sdk, connected, chainId } = useSDK();
