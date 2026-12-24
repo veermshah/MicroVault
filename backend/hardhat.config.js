@@ -1,4 +1,4 @@
-require('@nomiclabs/hardhat-ethers'); // Ensure this is included for ethers support
+require('@nomicfoundation/hardhat-ethers');
 require('dotenv').config();  // Make sure you have this to load the environment variables
 module.exports = {
   defaultNetwork: "sepolia",
