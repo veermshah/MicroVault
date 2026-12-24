@@ -106,7 +106,7 @@ contract p2pSmartContract {
     // Fund a loan
     function fundLoan(uint256 loanId) external payable nonReentrant {
         Loan storage loan = loans[loanId];
-        require(!loan.isActive, "Loan is already funded");
+        require(loan.startTime == 0, "Loan is already funded"); // stays set after the loan closes
         require(msg.value == loan.principal, "Must provide the exact principal amount");
 
         uint256 fee = (loan.principal * platformFee) / 100;
@@ -137,9 +137,11 @@ contract p2pSmartContract {
 
             liquidityBuffer += loan.principal;
 
-            if (loan.collateral > 0) {
-                payable(loan.borrower).transfer(loan.collateral);
-                emit CollateralReturned(loanId, loan.borrower, loan.collateral);
+            uint256 collateral = loan.collateral;
+            if (collateral > 0) {
+                loan.collateral = 0;
+                payable(loan.borrower).transfer(collateral);
+                emit CollateralReturned(loanId, loan.borrower, collateral);
             }
 
             uint256 repayment = loan.repaidAmount;
@@ -164,8 +166,10 @@ contract p2pSmartContract {
             loan.isActive = false;
 
             // Transfer collateral to lender as compensation
-            if (loan.collateral > 0) {
-                payable(loan.lender).transfer(loan.collateral);
+            uint256 collateral = loan.collateral;
+            if (collateral > 0) {
+                loan.collateral = 0;
+                payable(loan.lender).transfer(collateral);
             }
 
             emit LoanDefaulted(loanId, loan.borrower, loan.lender);
